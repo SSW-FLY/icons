@@ -129,3 +129,27 @@ python3 render.py
 需要 Pillow 和 macOS 自带的 `sips`、`iconutil`。
 
 注意：不要用 `qlmanage` 把 SVG 转 PNG。它会把圆角外面的透明区域填成白色，图标外圈会多出一圈白底（第一版导出就踩了这个坑）。
+
+## 6. 修改记录
+
+| 版本 | 日期 | 提交 | 内容 |
+|---|---|---|---|
+| v1.0 | 2026-12-07 | `e3de118` | 首次提交：方案 1 定稿，导出 `.icns`、`.ico`、各尺寸 PNG，附设计说明 |
+| v1.1 | 2026-12-07 | `eab14be` | 修复导出图标外圈的白底 |
+
+### v1.1 · 修复外圈白底
+
+**问题**：把 `OpenIdea.icns` 换到应用上后，图标圆角外面多了一圈白底，和参考图不一样。参考图在圆角外面是透明的。
+
+**原因**：v1.0 用 macOS 自带的 `qlmanage` 把 SVG 转成 PNG。它生成的是缩略图，会把透明区域填成不透明的白色。SVG 源文件本身没问题，但从它导出的所有 PNG、`.iconset`、`.icns`、`.ico` 都带上了白底。
+
+**修复**：
+- 新增 `render.py`，用 Pillow 按设计规格直接绘制图标（4 倍超采样，边缘平滑），圆角外保持透明。
+- 用它重新生成四个方案的 PNG、`OpenIdea.iconset`、`OpenIdea.icns`、`OpenIdea.ico` 和 `preview.png`。
+- 「修改后重新导出」一节改为执行 `python3 render.py`，并注明不要再用 `qlmanage`。
+
+**验证**：
+- PNG、`.iconset` 各尺寸、`.icns`，以及 `.ico` 里的全部 7 个尺寸（16–256），四角都是全透明。
+- 放在深色背景上和参考图并排对比，外观一致，没有白边。
+
+**注意**：用 v1.0 的 `.icns` 替换过图标的，需要用新的 `icons/OpenIdea.icns` 再替换一次，然后执行 `killall Dock`。
