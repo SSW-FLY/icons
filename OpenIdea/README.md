@@ -27,7 +27,7 @@ OpenIdea 原来的图标不好看，需要重新设计一个更耐看、更有�
 
 ### 参考图
 
-随后提供了参考图 [reference/reference-D_mono.png](reference/reference-D_mono.png)：
+随后提供了参考图 [reference/reference-D_mono.png](reference/reference-D_mono.png)，也就是之前给 OpenCode 设计的 D 方案（见 [OpenCode 图标重设计](../OpenCode/README.md)）：
 
 ![参考图](reference/reference-D_mono.png)
 
