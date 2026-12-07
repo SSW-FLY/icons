@@ -91,8 +91,9 @@ OpenIdea 原来的图标不好看，需要重新设计一个更耐看、更有�
 ## 4. 文件清单
 
 ```
-OpenIdea-icon/
+OpenIdea/
 ├── README.md                     本文档
+├── render.py                     导出脚本（PNG / icns / ico / 对比图）
 ├── reference/
 │   └── reference-D_mono.png      参考图
 └── icons/
@@ -119,12 +120,12 @@ OpenIdea-icon/
 
 ### 修改后重新导出
 
-改 `icons/openidea-1-oi.svg` 后，在 `icons/` 目录下执行：
+`render.py` 按上面的设计规格画出四个方案的 1024px PNG（圆角外透明），再生成 `OpenIdea.iconset`、`OpenIdea.icns`、`OpenIdea.ico` 和 `preview.png`。改了颜色或尺寸，就同时改 `render.py` 和对应的 SVG，然后在 `OpenIdea/` 目录下执行：
 
 ```bash
-qlmanage -t -s 1024 -o png openidea-1-oi.svg && mv png/openidea-1-oi.svg.png png/openidea-1-oi.png
+python3 render.py
 ```
 
-```bash
-S=OpenIdea.iconset; for s in 16 32 128 256 512; do sips -z $s $s png/openidea-1-oi.png --out $S/icon_${s}x${s}.png; d=$((s*2)); sips -z $d $d png/openidea-1-oi.png --out $S/icon_${s}x${s}@2x.png; done; iconutil -c icns $S -o OpenIdea.icns
-```
+需要 Pillow 和 macOS 自带的 `sips`、`iconutil`。
+
+注意：不要用 `qlmanage` 把 SVG 转 PNG。它会把圆角外面的透明区域填成白色，图标外圈会多出一圈白底（第一版导出就踩了这个坑）。
